@@ -5,55 +5,105 @@ tools, human–agent systems, and experiments that turn an idea into something I
 can test. I write about what I learn by building, measuring, and using things in
 practice.
 
-[Blog](https://nohzafk.github.io/) ·
-[Bend 2, from zero](https://nohzafk.github.io/bend2-from-zero/)
+**Focus & stack:** Rust · TypeScript · Common Lisp (SBCL) · Python · Bend 2 ·
+Emacs Lisp · Gleam  
+[Blog](https://nohzafk.github.io/)
 
-## What I build with
+## Selected work
 
-**Gleam.** I learned Gleam by porting
-[The Little Learner](https://github.com/nohzafk/the_gleam_learner), a book that
-builds deep learning from first principles, into it. Along the way I wrote a
-parser-combinator [JSON parser](https://github.com/nohzafk/gjson-parser) and
-[gtransducer](https://hex.pm/packages/gtransducer), a library on Hex that fuses
-mapping, filtering and reducing into one pass over the data, and can reduce in
-parallel.
+- **[bend-emit-cl](https://github.com/nohzafk/bend-emit-cl)** — Compiles pure
+  [Bend 2](https://github.com/bendlang/bend) packages with machine-checked
+  proofs into zero-dependency, statically typed Common Lisp that SBCL compiles
+  directly to native machine code inside a live Lisp image (no FFI, no C
+  runtime). Demonstrated with a proved 512×512 falling-sand physics kernel
+  running at 120 FPS with 0 bytes allocated per frame.
+- **[bend-ldd](https://github.com/nohzafk/bend-ldd)** — Law-driven development
+  workflow and agent skill for writing proved Bend 2 cores: state invariants as
+  laws, falsify candidates on concrete instances
+  ([bend-falsify](https://github.com/nohzafk/bend-falsify)), prove them, and
+  check every proof against targeted mutants.
+- **[emacs-egui](https://github.com/nohzafk/emacs-egui)** — Framework for
+  hosting GPU-accelerated Rust/egui applications compiled to WebAssembly inside
+  Emacs via `xwidget-webkit`. Powers
+  [emacs-workspace-hud](https://github.com/nohzafk/emacs-workspace-hud) (Git,
+  LSP, and diagnostics card) and
+  [emacs-parquet-explorer](https://github.com/nohzafk/emacs-parquet-explorer)
+  (low-memory interactive Parquet browser and query UI).
+- **[omarchy-macbookpro-t1](https://github.com/nohzafk/omarchy-macbookpro-t1)**
+  — Linux on Apple T1 MacBook Pro (2016–2017 Touch Bar): working Touch Bar,
+  CS8409 audio, a +26 dB 5 GHz Wi-Fi signal fix, two driver bug fixes, and the
+  ESP/T1 firmware rule that governs hardware bring-up.
 
-**Emacs.** Emacs is where I work all day, so many of my tools live there.
-[emacs-egui](https://github.com/nohzafk/emacs-egui) lets Emacs host GPU-drawn
-Rust/egui apps compiled to WebAssembly;
-[emacs-workspace-hud](https://github.com/nohzafk/emacs-workspace-hud) is one of
-them, a floating card with Git, LSP and diagnostic state.
-[consult-snapfile](https://github.com/nohzafk/consult-snapfile) finds files
-instantly through a Rust backend, [cli2eli](https://github.com/nohzafk/cli2eli)
-turns any command-line tool into Emacs commands, and
-[emacs-anywhere](https://github.com/nohzafk/emacs-anywhere) lets me edit text
-from any macOS app in Emacs.
+## Projects
 
-**Bend.** Bend 2 lets you state a law about a function and prove it for every
-input. I learned it by writing
-[Bend 2, from zero](https://github.com/nohzafk/bend2-from-zero), a book built
-from runnable experiments: affine values, parallel CPU and GPU execution,
-Conway’s Life, laws and proofs, with a measurement behind every performance
-claim. Then I put the proofs to work.
-[bend-emit](https://github.com/nohzafk/bend-emit) compiles a pure Bend core into
-a typed ES module, so TypeScript imports the very functions the proofs are
-about. [bend-schema](https://github.com/nohzafk/bend-schema) is built on it: a
-JSON schema library whose checker is proved correct, not only tested.
+### Agentic systems
 
-**Elle.** For Elle, a Lisp written in Rust, I built
-[tree-sitter-elle](https://github.com/nohzafk/tree-sitter-elle), a grammar that
-makes structural search and rewriting with ast-grep possible.
+- **[memhub](https://github.com/nohzafk/memhub)** — One shared long-term memory
+  store (`memo`) across machines and coding agents, avoiding drifting per-repo
+  memory files.
+- **[bend-ldd](https://github.com/nohzafk/bend-ldd)**,
+  **[bend-falsify](https://github.com/nohzafk/bend-falsify)** &
+  **[bend-statechart](https://github.com/nohzafk/bend-statechart)** — Agent
+  skills and verification tooling for proved Bend 2 code: law falsification,
+  mutant checking, and bounded-BFS state machine verification with Mermaid
+  output.
+- **[ClaudePad](https://github.com/nohzafk/claude-pad)** &
+  **[agent-shell-hud](https://github.com/nohzafk/agent-shell-hud)** — Interfaces
+  for directing and observing coding agents (a WezTerm side-pane controller for
+  Claude Code, and a floating status overlay for Emacs) without breaking flow.
 
-## Working with agents and machines
+### Compilers, formal verification & runtimes
 
-- **Tools for working with agents** —
-  [memhub](https://github.com/nohzafk/memhub) shares long-term memory across
-  machines and coding agents; [ClaudePad](https://github.com/nohzafk/claude-pad)
-  and [agent-shell-hud](https://github.com/nohzafk/agent-shell-hud) explore ways
-  to direct and observe agents without losing your own train of thought.
-- **Systems in the real world** — I document the details that usually disappear,
-  from making [Linux work on a T1 MacBook Pro](https://github.com/nohzafk/omarchy-macbookpro-t1)
-  to building a multi-channel [writing and publishing system](https://nohzafk.github.io/).
+- **[bend-emit-cl](https://github.com/nohzafk/bend-emit-cl)** &
+  **[bend-emit](https://github.com/nohzafk/bend-emit)** — Compilers that lower
+  pure, proved Bend 2 cores into native-compiled Common Lisp (SBCL) or typed
+  TypeScript/ES modules, with
+  **[bend-schema](https://github.com/nohzafk/bend-schema)** as a JSON schema
+  checker proved correct rather than only tested.
+- **[cl-cordis](https://github.com/nohzafk/cl-cordis)** &
+  **[cl-scope](https://github.com/nohzafk/cl-scope)** — Common Lisp (SBCL)
+  runtime infrastructure: a live-image dynamic component meta-framework with
+  Bend-proved cores and reversible side-effect ledgers, and zero-dependency
+  structured concurrency on OS threads with waker-based cancellation and live
+  failure parking.
+- **[tree-sitter-elle](https://github.com/nohzafk/tree-sitter-elle)** — Concrete
+  syntax tree grammar for Elle Lisp enabling structural search and rewriting
+  with `ast-grep`.
+- **Gleam libraries** —
+  **[gtransducer](https://hex.pm/packages/gtransducer)** (Hex package fusing
+  map/filter/reduce into one pass with optional parallel reduction),
+  **[gjson-parser](https://github.com/nohzafk/gjson-parser)** (parser-combinator
+  JSON parser), and
+  **[the_gleam_learner](https://github.com/nohzafk/the_gleam_learner)** (port of
+  *The Little Learner*, deep learning from first principles).
+
+### Developer tools & native/WASM UI
+
+- **[emacs-egui](https://github.com/nohzafk/emacs-egui)**,
+  **[emacs-workspace-hud](https://github.com/nohzafk/emacs-workspace-hud)** &
+  **[emacs-parquet-explorer](https://github.com/nohzafk/emacs-parquet-explorer)**
+  — Rust/egui WebAssembly UI apps embedded in Emacs for workspace telemetry and
+  large Parquet dataset exploration.
+- **[consult-snapfile](https://github.com/nohzafk/consult-snapfile)**,
+  **[emacs-anywhere](https://github.com/nohzafk/emacs-anywhere)** &
+  **[cli2eli](https://github.com/nohzafk/cli2eli)** — Everyday workflow tools:
+  Rust-backed instant file finding, system-wide macOS text editing in Emacs, and
+  wrapping any CLI tool into Emacs commands.
+- **[devcontainer-feature-emacs-lsp-bridge](https://github.com/nohzafk/devcontainer-feature-emacs-lsp-bridge)**
+  — Dev Container feature for running Emacs with `lsp-bridge` and language
+  servers.
+
+### Systems & writing
+
+- **[omarchy-macbookpro-t1](https://github.com/nohzafk/omarchy-macbookpro-t1)**
+  — Hardware bring-up, kernel/driver fixes, and firmware documentation for Linux
+  on T1 MacBook Pros.
+- **[Bend 2, from zero](https://github.com/nohzafk/bend2-from-zero)** —
+  Experiment-driven tutorial book covering affine values, CPU/GPU parallelism,
+  and machine-checked proofs with measurements behind every performance claim
+  ([read online](https://nohzafk.github.io/bend2-from-zero/)).
+- **[Blog](https://nohzafk.github.io/)** — Technical writing on systems,
+  languages, tools, and lessons from building and measuring in practice.
 
 ## Open-source contributions
 
